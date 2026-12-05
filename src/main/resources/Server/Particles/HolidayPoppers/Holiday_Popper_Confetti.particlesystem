@@ -1,0 +1,10 @@
+{
+  "Spawners": [
+    {
+      "SpawnerId": "Holiday_Popper_Confetti_Burst_1"
+    },
+    {
+      "SpawnerId": "Holiday_Popper_Confetti_Burst_2"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "RenderMode": "Erosion",
+  "EmitOffset": {
+    "X": {
+      "Min": 0.0,
+      "Max": 0.3
+    },
+    "Y": {
+      "Min": 0.0,
+      "Max": 0.3
+    },
+    "Z": {
+      "Min": 0.0,
+      "Max": 0.3
+    }
+  },
+  "ParticleRotationInfluence": "Velocity",
+  "LinearFiltering": false,
+  "LightInfluence": 1,
+  "ParticleRotateWithSpawner": false,
+  "TrailSpawnerPositionMultiplier": 1,
+  "TrailSpawnerRotationMultiplier": 1,
+  "ParticleLifeSpan": {
+    "Min": 2.0,
+    "Max": 3.5
+  },
+  "SpawnRate": {
+    "Min": 2000,
+    "Max": 2000
+  },
+  "TotalParticles": {
+    "Min": 30,
+    "Max": 30
+  },
+  "MaxConcurrentParticles": 30,
+  "InitialVelocity": {
+    "Speed": {
+      "Min": 4.0,
+      "Max": 9.0
+    },
+    "Yaw": {
+      "Min": -180,
+      "Max": 180
+    },
+    "Pitch": {
+      "Min": -20,
+      "Max": 80
+    }
+  },
+  "Attractors": [
+    {
+      "Position": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "RadialAxis": {
+        "X": 0,
+        "Y": 0,
+        "Z": 0
+      },
+      "Radius": 0,
+      "RadialAcceleration": 0.0,
+      "DampingMultiplier": {
+        "X": 0.92,
+        "Y": 0.9,
+        "Z": 0.92
+      },
+      "LinearAcceleration": {
+        "X": 0,
+        "Y": -4.0,
+        "Z": 0
+      }
+    }
+  ],
+  "Particle": {
+    "Texture": "Particles/Textures/HolidayPoppers/Confetti_2.png",
+    "FrameSize": {
+      "Width": 32,
+      "Height": 32
+    },
+    "ScaleRatioConstraint": "OneToOne",
+    "SoftParticles": "Disable",
+    "UVOption": "RandomFlipU",
+    "Animation": {
+      "0": {
+        "Rotation": {
+          "X": {
+            "Min": 0,
+            "Max": 0
+          },
+          "Y": {
+            "Min": 0,
+            "Max": 0
+          },
+          "Z": {
+            "Min": 0,
+            "Max": 0
+          }
+        },
+        "Opacity": 1
+      },
+      "80": {
+        "Opacity": 1
+      },
+      "100": {
+        "Opacity": 0,
+        "Rotation": {
+          "X": {
+            "Min": -720,
+            "Max": 720
+          },
+          "Y": {
+            "Min": -720,
+            "Max": 720
+          },
+          "Z": {
+            "Min": -720,
+            "Max": 720
+          }
+        }
+      }
+    },
+    "InitialAnimationFrame": {
+      "Rotation": {
+        "X": {
+          "Min": 0,
+          "Max": 360
+        },
+        "Y": {
+          "Min": 0,
+          "Max": 360
+        },
+        "Z": {
+          "Min": 0,
+          "Max": 360
+        }
+      },
+      "Scale": {
+        "X": {
+          "Min": 0.35,
+          "Max": 0.55
+        }
+      },
+      "Opacity": 1,
+      "FrameIndex": {
+        "Min": 0,
+        "Max": 3
+      }
+    }
+  },
+  "UseEmitDirection": true,
+  "Shape": "Sphere"
+}

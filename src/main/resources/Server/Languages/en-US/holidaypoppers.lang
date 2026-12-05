@@ -1,0 +1,9 @@
+interactionHints.pop = Press [{key}] to pop
+interactionHints.takePopper = Press [{key}] to take a popper
+items.Holiday_Popper.name = Holiday Popper
+items.Holiday_Popper_Red.name = Red Holiday Popper
+items.Holiday_Popper_Green.name = Green Holiday Popper
+items.Holiday_Popper_Blue.name = Blue Holiday Popper
+items.Holiday_Popper.description = Hold out to a friend and see who flies.
+items.Holiday_Popper_Gift_Box.name = Holiday Popper Gift Box
+items.Holiday_Popper_Gift_Box.description = Take a holiday popper.

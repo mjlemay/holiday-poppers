@@ -1,0 +1,8 @@
+{
+  "Type": "Wielding",
+  "OnItemChangeBehavior": "Finish",
+  "Effects": {
+    "ItemAnimationId": "Offer",
+    "ClearAnimationOnFinish": true
+  }
+}

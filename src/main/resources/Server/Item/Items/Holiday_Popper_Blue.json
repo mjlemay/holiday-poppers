@@ -1,0 +1,13 @@
+{
+  "TranslationProperties": {
+    "Name": "holidaypoppers.items.Holiday_Popper_Blue.name",
+    "Description": "holidaypoppers.items.Holiday_Popper.description"
+  },
+  "Icon": "Icons/ItemsGenerated/Holiday_Popper_Blue.png",
+  "Model": "Items/HolidayPoppers/Holiday_Popper.blockymodel",
+  "Texture": "Items/HolidayPoppers/Holiday_Popper_Blue.png",
+  "PlayerAnimationsId": "Holiday_Popper",
+  "Categories": [ "Items" ],
+  "MaxStack": 16,
+  "Interactions": { "Secondary": "Holiday_Popper_Offer" }
+}

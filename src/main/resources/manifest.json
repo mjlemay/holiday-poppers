@@ -1,0 +1,26 @@
+{
+    "Group": "com.mertie",
+    "Name": "holiday_poppers",
+    "Version": "0.0.1",
+    "Description": "Hold out a holiday popper to a friend and see who gets blasted backwards!",
+    "Authors": [
+        {
+            "Name": "Mertie"
+        }
+    ],
+    "Website": "https://example.com",
+    "ServerVersion": ">=0.7.7 <0.8.0",
+    "Dependencies": {
+        "Hytale:AssetModule": "*",
+        "Hytale:EntityModule": "*"
+    },
+    "OptionalDependencies": {
+        
+    },
+    "DisabledByDefault": false,
+    "Main": "com.mertie.holidaypopper.Main",
+    "IncludesAssetPack": true,
+    "UpdateChecker": {
+        "CurseForge": ""
+    }
+}
