@@ -5,7 +5,7 @@
   },
   "PlayerAnimationsId": "Block",
   "Categories": [ "Blocks.Deco" ],
-  "Icon": "Icons/ItemsGenerated/Furniture_Christmas_Chest_Small_Red.png",
+  "Icon": "Icons/ItemsGenerated/Holiday_Popper_Gift_Box.png",
   "IconProperties": { "Rotation": [ 22.5, 45, 22.5 ], "Scale": 0.55, "Translation": [ 0, -15 ] },
   "BlockType": {
     "BlockParticleSetId": "Wood",
