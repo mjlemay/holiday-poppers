@@ -1,0 +1,34 @@
+{
+  "TranslationProperties": {
+    "Name": "holidaypoppers.items.Holiday_Popper_Gift_Box.name",
+    "Description": "holidaypoppers.items.Holiday_Popper_Gift_Box.description"
+  },
+  "PlayerAnimationsId": "Block",
+  "Categories": [ "Blocks.Deco" ],
+  "Icon": "Icons/ItemsGenerated/Furniture_Christmas_Chest_Small_Red.png",
+  "IconProperties": { "Rotation": [ 22.5, 45, 22.5 ], "Scale": 0.55, "Translation": [ 0, -15 ] },
+  "BlockType": {
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Cloth",
+    "PhysicalMaterialId": "Wool",
+    "CustomModel": "Blocks/HolidayPoppers/Holiday_Popper_Gift_Box.blockymodel",
+    "CustomModelTexture": [
+      { "Texture": "Blocks/HolidayPoppers/Holiday_Popper_Gift_Box.png", "Weight": 1 }
+    ],
+    "DrawType": "Model",
+    "Flags": {},
+    "Gathering": { "Breaking": { "GatherType": "Woods" } },
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "ParticleColor": "#63412c",
+    "Supporting": { "Up": [ { "FaceType": "Full" } ] },
+    "Support": { "Down": [ { "FaceType": "Full" } ] },
+    "VariantRotation": "NESW",
+    "InteractionHint": "holidaypoppers.interactionHints.takePopper",
+    "Interactions": { "Use": "Holiday_Popper_Take" },
+    "TextureComputedColor": "#802212"
+  },
+  "Tags": { "Type": [ "Furniture" ] },
+  "ItemSoundSetId": "ISS_Items_Cloth",
+  "MaxStack": 25
+}

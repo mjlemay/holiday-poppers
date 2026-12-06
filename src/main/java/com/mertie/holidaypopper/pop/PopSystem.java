@@ -17,6 +17,7 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.mertie.holidaypopper.HolidayPopperPlugin;
 import com.mertie.holidaypopper.offer.OfferTracker;
 import org.joml.Vector3d;
+import com.mertie.holidaypopper.offer.OfferPollSystem;
 
 import javax.annotation.Nonnull;
 import java.util.Random;
@@ -74,7 +75,7 @@ public final class PopSystem extends EntityEventSystem<EntityStore, UseEntityEve
         if (offeringTransform == null || poppingTransform == null) {
             return;
         }
-        // end the offer before anything else
+        // End the offer before anything else, so a second press in the same tick cannot pop twice.
         if (!tracker.consume(offeringPlayer.getUuid())) {
             return;
         }
@@ -90,9 +91,15 @@ public final class PopSystem extends EntityEventSystem<EntityStore, UseEntityEve
         log.accept("pop: " + poppingPlayer.getUsername() + " popped " + offeringPlayer.getUsername()
             + ", launched " + launchedPlayer.getUsername());
 
-        // a launch runs as its own step on the world thread
+        // Adding the knockback component changes the entity's shape, which is not allowed inside
+        // a system handler, so the launch runs as its own step on the world thread.
         World world = store.getExternalData().getWorld();
         world.execute(() -> {
+            // Drop the offering player's arm now; otherwise it stays out for as long as they keep
+            // the use button down, even though this offer is already spent.
+            if (offeringReference.isValid()) {
+                OfferPollSystem.endOffer(offeringReference.getStore(), offeringReference);
+            }
             Store<EntityStore> liveStore = launchedReference.isValid() ? launchedReference.getStore() : null;
             if (liveStore == null) {
                 return;

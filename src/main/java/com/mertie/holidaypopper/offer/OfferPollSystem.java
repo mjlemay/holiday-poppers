@@ -1,4 +1,3 @@
-
 package com.mertie.holidaypopper.offer;
 
 import com.hypixel.hytale.component.ArchetypeChunk;
@@ -7,8 +6,10 @@ import com.hypixel.hytale.component.Ref;
 import com.hypixel.hytale.component.Store;
 import com.hypixel.hytale.component.query.Query;
 import com.hypixel.hytale.component.system.tick.EntityTickingSystem;
+import com.hypixel.hytale.protocol.AnimationSlot;
 import com.hypixel.hytale.protocol.InteractionState;
 import com.hypixel.hytale.protocol.InteractionType;
+import com.hypixel.hytale.server.core.entity.AnimationUtils;
 import com.hypixel.hytale.server.core.entity.InteractionChain;
 import com.hypixel.hytale.server.core.entity.InteractionManager;
 import com.hypixel.hytale.server.core.inventory.InventoryComponent;
@@ -22,14 +23,23 @@ import com.hypixel.hytale.server.core.universe.world.storage.EntityStore;
 import com.mertie.holidaypopper.HolidayPopperPlugin;
 
 import javax.annotation.Nonnull;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
 
-
+/**
+ * Watches every player each tick. A player who is holding the use button on a popper is offering;
+ * while offering they carry the components that show other players the pop prompt.
+ */
 public final class OfferPollSystem extends EntityTickingSystem<EntityStore> {
     private final OfferTracker tracker;
     private final Consumer<String> log;
 
+    /**
+     * @param tracker the shared offer state
+     * @param log receives one line when an offer starts or ends
+     */
     public OfferPollSystem(OfferTracker tracker, Consumer<String> log) {
         this.tracker = tracker;
         this.log = log;
@@ -74,18 +84,39 @@ public final class OfferPollSystem extends EntityTickingSystem<EntityStore> {
         }
     }
 
+    public static void endOffer(Store<EntityStore> store, Ref<EntityStore> reference) {
+        InteractionManager manager =
+            store.getComponent(reference, InteractionModule.get().getInteractionManagerComponent());
+        if (manager != null) {
+            List<InteractionChain> offerChains = new ArrayList<>();
+            for (InteractionChain chain : manager.getChains().values()) {
+                if (isActiveOfferChain(chain)) {
+                    offerChains.add(chain);
+                }
+            }
+            for (InteractionChain chain : offerChains) {
+                manager.cancelChains(chain);
+            }
+        }
+        AnimationUtils.stopAnimation(reference, AnimationSlot.Action, true, store);
+    }
+
     private static boolean isHoldChainActive(InteractionManager manager) {
         for (InteractionChain chain : manager.getChains().values()) {
-            if (chain.getType() != InteractionType.Secondary
-                || chain.getServerState() != InteractionState.NotFinished) {
-                continue;
-            }
-            RootInteraction root = chain.getInitialRootInteraction();
-            if (root != null && HolidayPopperPlugin.OFFER_ROOT_INTERACTION.equals(root.getId())) {
+            if (isActiveOfferChain(chain)) {
                 return true;
             }
         }
         return false;
+    }
+
+    private static boolean isActiveOfferChain(InteractionChain chain) {
+        if (chain.getType() != InteractionType.Secondary
+            || chain.getServerState() != InteractionState.NotFinished) {
+            return false;
+        }
+        RootInteraction root = chain.getInitialRootInteraction();
+        return root != null && HolidayPopperPlugin.OFFER_ROOT_INTERACTION.equals(root.getId());
     }
 
     private static boolean isHoldingPopper(CommandBuffer<EntityStore> commandBuffer, Ref<EntityStore> reference) {

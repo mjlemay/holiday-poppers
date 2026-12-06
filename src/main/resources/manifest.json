@@ -18,7 +18,7 @@
         
     },
     "DisabledByDefault": false,
-    "Main": "com.mertie.holidaypopper.Main",
+    "Main": "com.mertie.holidaypopper.HolidayPopperPlugin",
     "IncludesAssetPack": true,
     "UpdateChecker": {
         "CurseForge": ""
