@@ -9,7 +9,7 @@
         }
     ],
     "Website": "https://example.com",
-    "ServerVersion": ">=0.7.7 <0.8.0",
+    "ServerVersion": ">=0.8.0 <0.9.0",
     "Dependencies": {
         "Hytale:AssetModule": "*",
         "Hytale:EntityModule": "*"
