@@ -1,7 +1,7 @@
 {
   "TranslationProperties": {
     "Name": "holidaypoppers.items.Holiday_Popper_Red.name",
-    "Description": ".items.Holiday_Popper.description"
+    "Description": "holidaypoppers.items.Holiday_Popper.description"
   },
   "Icon": "Icons/ItemsGenerated/Holiday_Popper_Red.png",
   "Model": "Items/HolidayPoppers/Holiday_Popper.blockymodel",
